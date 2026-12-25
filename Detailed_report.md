@@ -334,6 +334,9 @@ Without COVID, K-means keeps a small volatility edge but no dip edge, and the HM
 | K-Means   | 516            | +27.3%      | +33.2%      | 49.2%      |
 | HMM       | 928            | +2.2%       | +2.3%       | 94.5%      |
 
+
+Without the GFC, K-means retains a stronger volatility and dip edge, while HMM shows almost nothing. K-means also remains more selective than HMM (49.2% against 94.5% overlap)
+
 **Block bootstrap.** Because forward windows overlap and stress days cluster in time, a block bootstrap (blocks of 20 days, 2,000 resamples) was used to estimate how much the stress-minus-baseline gap in forward volatility could vary by chance.
 
 | Test set | Mean gap | 95% interval |
