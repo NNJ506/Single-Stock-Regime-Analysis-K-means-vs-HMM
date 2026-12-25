@@ -168,13 +168,13 @@ BIC falls at every number of states (53,769 at k=2 down to 39,256 at k=10), so i
 
 | State | trend_20 | vol z-score | Rel. volume | Days | Reading |
 |---|---|---|---|---|---|
-| 0 | 0.023 | −0.01 | −0.06 | 1,483 | Middle |
-| 1 | 0.021 | −1.55 | −0.06 | 1,674 | Calmest |
-| 2 | 0.013 | 0.90 | −0.08 | 1,449 | Elevated |
-| 3 | 0.023 | −0.76 | −0.06 | 1,796 | Calm |
-| 4 | −0.062 | 2.33 | −0.04 | 1,029 | **Stress** |
+| 0 | 0.013 | 0.90 | −0.08 | 1,450 | Elevated |
+| 1 | 0.021 | −1.55 | −0.07 | 1,669 | Calmest |
+| 2 | 0.022 | −0.77 | −0.06 | 1,795 | Calm |
+| 3 | 0.023 | −0.01 | −0.06 | 1,488 | Middle |
+| 4 | −0.062 | 2.33 | −0.04 | 1,029 | Stress |
 
-The states form close to a pure **volatility ladder** (1, 3, 0, 2, 4 from calm to stress). Trend separates only in the stress state, and volume barely differs across states. Compared with K-means, the HMM has no equivalent of the "heavy volume" or "steady uptrend" profiles.
+The states form close to a pure volatility ladder (1, 2, 3, 0, 4 from calm to stress). Trend separates only in the stress state, and volume barely differs across states. Compared with K-means, the HMM has no equivalent of the "heavy volume" or "steady uptrend" profiles.
 
 > **[FIGURE 5: HMM state profiles (line chart of standardized feature means per state)]**
 >
@@ -184,16 +184,17 @@ The states form close to a pure **volatility ladder** (1, 3, 0, 2, 4 from calm t
 
 ### 5.3 Transitions and persistence
 
-The diagonal of the transition matrix is 0.885, 0.951, 0.910, 0.902 and 0.942 for states 0 to 4, so every state is sticky. These correspond to expected stays of about 9, 20, 11, 10 and 17 days. Moves happen only between neighbours on the ladder. Stress (state 4) is entered almost entirely from state 2 (0.036, with a negligible 0.006 from state 0) and exits only back to state 2 (0.058).
+The diagonal of the transition matrix is 0.910, 0.951, 0.902, 0.885 and 0.942 for states 0 to 4, so every state is sticky. These correspond to expected stays of about 11, 20, 10, 9 and 17 days. Moves happen almost entirely between neighbours on the ladder. Stress (state 4) is entered mainly from state 0 (0.036, with a negligible 0.006 from state 3) and exits only back to state 0 (0.058).
 
 ### 5.4 Episode analysis
 
+
 | State | Episodes | Avg days | Median | Max |
 |---|---|---|---|---|
-| 0 | 163 | 9.1 | 7 | 38 |
+| 0 | 124 | 11.7 | 8 | 40 |
 | 1 | 75 | 22.3 | 19 | 67 |
-| 2 | 124 | 11.7 | 8 | 40 |
-| 3 | 164 | 11.0 | 7 | 58 |
+| 2 | 164 | 10.9 | 7 | 58 |
+| 3 | 163 | 9.1 | 7 | 38 |
 | 4 | 57 | 18.1 | 19 | 48 |
 
 Median runs are 7 to 19 days, compared with 1 to 2 for K-means, so the HMM is far steadier. Part of this comes from how the model is built. Its transition probabilities discourage switching, so the persistence is partly a design property and not proof of more accurate regimes.
@@ -202,11 +203,11 @@ Median runs are 7 to 19 days, compared with 1 to 2 for K-means, so the HMM is fa
 
 | State | Days | Fwd vol | Fwd downside |
 |---|---|---|---|
-| 0 | 1,483 | 0.0199 | −3.4% |
-| 1 | 1,674 | 0.0143 | −2.3% |
-| 2 | 1,449 | 0.0190 | −3.2% |
-| 3 | 1,796 | 0.0161 | −2.8% |
-| 4 | 1,029 | **0.0240** | **−4.6%** |
+| 0 | 1,450 | 0.0190 | −3.2% |
+| 1 | 1,669 | 0.0143 | −2.3% |
+| 2 | 1,795 | 0.0161 | −2.8% |
+| 3 | 1,488 | 0.0199 | −3.4% |
+| 4 | 1,029 | 0.0240 | −4.6% |
 
 The stress state has the highest forward volatility and deepest downside, and the calmest state has the lowest. The ordering is as expected, but the gap between stress and calm (about 1.7 times) is smaller than for K-means.
 
@@ -227,10 +228,10 @@ A cross-tab counts how many days fall into each combination of K-means cluster a
 
 | State \ Cluster | 0 | 1 | 2 | 3 | 4 | Total |
 |---|---|---|---|---|---|---|
-| 0 | 438 | 142 | 413 | 412 | 78 | 1,483 |
-| 1 | 1,184 | 0 | 33 | 457 | 0 | 1,674 |
-| 2 | 0 | 839 | 273 | 232 | 105 | 1,449 |
-| 3 | 1,014 | 0 | 215 | 566 | 1 | 1,796 |
+| 0 | 0 | 840 | 273 | 232 | 105 | 1,450 |
+| 1 | 1,182 | 0 | 33 | 454 | 0 | 1,669 |
+| 2 | 1,011 | 0 | 214 | 569 | 1 | 1,795 |
+| 3 | 443 | 141 | 414 | 412 | 78 | 1,488 |
 | 4 | 0 | 544 | 32 | 19 | 434 | 1,029 |
 | Total | 2,636 | 1,525 | 966 | 1,686 | 618 | 7,431 |
 
@@ -261,7 +262,7 @@ Both models flag the 1998 Russia/LTCM crisis, the 2008 crisis, the 1990 selloff 
 
 ### 7.1 Design
 
-The out-of-sample test applies the **frozen** scaler, K-means and HMM, fitted on 1990 to 2019, to unseen data from 2020 to 2026 (1,737 rows). Nothing is refitted. Rolling features were calculated on the full history first, so the first test rows keep their 100-day baseline. This is not leakage, because the features look backward only. The test period includes COVID, 2022, the 2025 selloff and Feb to December 2026. With no target variable, the test checks two things: whether the regimes keep their meaning on new data, and whether the edges seen in train still hold.
+The out-of-sample test applies the **frozen** scaler, K-means and HMM, fitted on 1990 to 2019, to unseen data from 2020 to 2026 (1,737 rows). Nothing is refitted. Rolling features were calculated on the full history first, so the first test rows keep their 100-day baseline. This is not leakage, because the features look backward only. The test period includes COVID, 2022, the 2025 selloff and Feb to December 2026. With no target variable, the test checks two things: whether the regimes keep their meaning on new data, and whether the edges seen in train still hold.The test period includes COVID, 2022, the 2025 selloff and 2026 data through November 30.
 
 > **[FIGURE 7: `Volatility_20_%` over the test period (2020 to 2026)]**
 >
@@ -273,13 +274,13 @@ The out-of-sample test applies the **frozen** scaler, K-means and HMM, fitted on
 
 **K-means**
 
-| Cluster | Days | Fwd vol | Fwd downside |
+| State | Days | Fwd vol | Fwd downside |
 |---|---|---|---|
-| 0 | 565 | 0.0165 | −3.1% |
-| 1 | 335 | 0.0181 | −3.5% |
-| 2 | 314 | 0.0169 | −3.5% |
-| 3 | 362 | 0.0184 | −2.6% |
-| 4 | 151 | **0.0346** | **−6.4%** |
+| 0 | 342 | 0.0178 | −3.5% |
+| 1 | 240 | 0.0164 | −3.7% |
+| 2 | 550 | 0.0166 | −2.5% |
+| 3 | 396 | 0.0191 | −3.3% |
+| 4 | 209 | 0.0293 | −5.8% |
 
 **HMM**
 
@@ -347,6 +348,9 @@ Without the GFC, K-means retains a stronger volatility and dip edge, while HMM s
 The K-means interval includes zero, so its test edge cannot be distinguished from chance. The HMM gap is tiny and tightly estimated, which indicates essentially no edge over the baseline.
 
 > **[FIGURE 10: Bootstrap gap with 95% intervals for K-means and HMM, with a reference line at zero (to be created)]**
+
+> <img width="690" height="440" alt="image" src="https://github.com/user-attachments/assets/6ba33c2e-836e-44b4-86c4-6da87714c69f" />
+
 > Shows each model's mean gap as a point with error bars. The K-means interval crosses zero, and the HMM sits on it with a very narrow interval.
 
 ### 7.5 Date check (test)
