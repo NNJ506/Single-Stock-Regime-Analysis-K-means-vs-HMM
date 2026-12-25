@@ -397,9 +397,13 @@ Both models flag the major events. The HMM holds each as a longer block, and K-m
 ### A.2 Feature time series
 
 > **[FIGURE A1: `trend_20` over time (train)]**
+> <img width="1167" height="624" alt="image" src="https://github.com/user-attachments/assets/656a20bd-30ad-415e-a27b-064a464634d4" />
+
 > The 20-day log return. Large negative swings mark the 1998, 2001 to 2002 and 2008 selloffs, with the largest positive swing in the 2009 rebound.
 
 > **[FIGURE A2: `Relative_Volume` over time (train)]**
+><img width="1154" height="624" alt="image" src="https://github.com/user-attachments/assets/649776a5-d3d5-481c-be20-dbe2b64853d7" />
+
 > Daily volume relative to its 20-day average, shown on a log scale.
 
 ## Figure map
