@@ -6,6 +6,8 @@ A stock moves through different market conditions, and these can be described wi
 
 Two models are compared on daily OHLCV data for American Express (AXP): **K-means**, which groups days into clusters, and a **Gaussian Hidden Markov Model (HMM)**, which assigns days to hidden states that persist over time. Neither model is told what a crisis is, and there is no target variable to score them against. Each is therefore judged by what happens afterwards: how volatile the stock is, and how far it falls, in the 10 days after a day is assigned to a regime. A time-based out-of-sample test then checks whether the results hold on unseen data.
 
+K-means and the Gaussian HMM approach regime detection from different directions. K-means groups days by similarity in feature space and treats each day independently. The HMM assumes hidden states that persist over time, and it estimates them using transition probabilities, so sequence and persistence are built into the model. This makes the HMM look better suited to financial time series at first glance. That does not guarantee better results, because the persistence that makes HMM states stable can also smooth over short-lived changes in market conditions that K-means can pick up.
+
 ## 2. Overview
 
 1. Daily AXP data is downloaded with yfinance, and 1990 onward is used.
