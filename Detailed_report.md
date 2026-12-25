@@ -31,7 +31,7 @@ Three features describe a day, one for each idea: trend, volatility and volume.
 |---|---|---|
 | `trend_20` | 20-day rolling sum of (intraday + overnight) log returns, which equals log(Close_t / Close_{t-20}) | Captures direction, including the overnight gap. Log returns are symmetric and add exactly across a window. |
 | `Volatility_20_%` | 20-day mean of true range / Close × 100. True range is the max of H−L, \|H−prevClose\| and \|L−prevClose\| | Measures the size of daily movement, including gaps. The max is used because the three pieces overlap. |
-| `volatlity_z_Score` (typo in the column name) | `Volatility_20_%` z-scored against its own rolling 100-day mean and std | Measures how unusual current volatility is relative to the recent past. |
+| `volatlity_z_Score`| `Volatility_20_%` z-scored against its own rolling 100-day mean and std | Measures how unusual current volatility is relative to the recent past. |
 | `Relative_Volume` | log(Volume / 20-day mean volume, shifted by 1) | Today's volume as a log multiple of normal volume. |
 
 Two flags support interpretation but are **not** model inputs, because they are thresholded copies of the continuous features: `high_volatlity_flag` (z-score above 1) and `High_Volume_Flag` (volume above 1.5 times its 20-day mean).
@@ -43,6 +43,10 @@ Every feature looks backward only, so no future information leaks into a day's f
 This is the most important design choice in the project. Raw `Volatility_20_%` is strongly right-skewed: most days sit between 1 and 4, with a thin tail out to 13. After standardization, the few crash days sit far from everything else, so K-means gives them their own cluster. The z-score is flatter and roughly centred, so K-means splits the bulk of days more evenly. The two features correlate at only **0.34**, so they carry different information: "how volatile is it" versus "how unusual is it for now."
 
 > **[FIGURE 1: Distributions of `Volatility_20_%` and `volatlity_z_Score`, side by side]**
+> <img width="571" height="433" alt="image" src="https://github.com/user-attachments/assets/cb0803d2-0699-4bf6-9d35-5788ee4aac42" />
+> <img width="571" height="433" alt="image" src="https://github.com/user-attachments/assets/9ee83461-c152-4057-af91-595df6bcc943" />
+
+
 > Shows the skew difference. The raw version has a long right tail, while the z-score is compact with a mild right skew. This is why the scaler affects the two features differently.
 
 To compare the two versions, an overlap test was run. The top 170 days by each variable were checked against the stress cluster of each model.
@@ -52,9 +56,8 @@ To compare the two versions, an overlap test was run. The top 170 days by each v
 | Z-score (final model) | 63.5% | 47.6% | 16 points |
 | Raw % (earlier model) | 19% | 76% | 57 points |
 
-[CONFIRM: the raw-built figures come from an earlier fit. Rerun on the final split, or label them as from the earlier model.]
 
-The raw-built model mostly captures raw-volatility days and misses z-score days almost completely. The z-score model is more balanced. Balance, however, is not the same as predictive power. The raw top 170 days actually had worse forward outcomes (forward vol 0.0606, dip −11.4%) than the z-score top 170 (0.0247, −3.6%), so raw volatility finds the riskier days. The z-score was chosen because it is steadier and broader, not because it predicts risk better. Both versions are worth reporting, since the choice of volatility definition changes the clusters.
+The raw-built model mostly captures raw-volatility days and misses z-score days almost completely, while the z-score model is more balanced across both. Balance is not the same as predictive power, though. Raw volatility is less smoothed and less normalized, so it tracks the absolute level of movement and tends to pick out the most extreme days. That makes it more nuanced about severity but less stable across eras, since it mostly flags whichever periods were broadly volatile. Raw volatility is therefore not ruled out as a feature, and the raw-built model is kept as a robustness check. The z-score was chosen because it gives the more balanced and steadier picture across both definitions of high volatility, and because it is relative to the last 100 days, so it is not tied to any one era.
 
 ## 4. K-means
 
@@ -64,9 +67,17 @@ The inputs are `trend_20`, `volatlity_z_Score` and `Relative_Volume`, standardiz
 
 ### 4.2 Choosing k
 
-Silhouette is highest at k=2 (0.305). From k=3 to 10 it stays within a narrow band (0.238, 0.239, **0.245**, 0.241, 0.235, 0.228, 0.232, 0.229), and k=5 is only marginally the best of that group. The inertia curve falls smoothly, with no sharp elbow. Neither measure proves that 5 is correct. **k=5 is a judgment call**, made mainly for interpretability (enough clusters to separate calm, uptrend, volume-driven and stress conditions), with silhouette and inertia as loose support.
+Silhouette is highest at k=2 (0.305). From k=3 to 10 it stays within a narrow band (0.238, 0.239, **0.245**, 0.241, 0.235, 0.228, 0.232, 0.229), and k=5 is only marginally the best of that group. The inertia curve falls smoothly, with no sharp elbow. Neither measure proves that 5 is correct.
+
+k=2 mainly separates calm, rising days from volatile, falling ones (31% of days), with volume barely differing. This is the single most obvious split in the data, which is why silhouette favours it. It is too coarse to distinguish stress from elevated volatility without direction, steady uptrends or heavy-volume days, which is the reason for using k=5
+
+**k=5 is a judgment call**, made mainly for interpretability (enough clusters to separate calm, uptrend, volume-driven and stress conditions), with silhouette and inertia as loose support.
 
 > **[FIGURE 2: Silhouette vs k and inertia vs k, side by side]**
+> <img width="576" height="455" alt="image" src="https://github.com/user-attachments/assets/27fec9d3-241c-4dc2-b0eb-6f5f77af4e84" />
+
+> <img width="589" height="455" alt="image" src="https://github.com/user-attachments/assets/1c570337-8b20-4e93-a6b0-e0220ffb6f45" />
+
 > Silhouette peaks at k=2 and is flat afterwards, and inertia has no clear elbow. The figure shows why k=5 rests on judgment.
 
 ### 4.3 Cluster profiles (train)
@@ -84,7 +95,9 @@ A groupby on the three features shows what each cluster represents.
 Cluster labels are arbitrary numbers assigned at each fit, so clusters are identified by profile and never by number. Cluster 4 is the stress cluster because it combines the highest volatility z-score with a clearly falling trend.
 
 > **[FIGURE 3: K-means cluster profiles (line chart of standardized feature means per cluster)]**
-> The chart shows each cluster's average feature values on a common scale. Values are standardized across clusters, so they are not comparable with the original-unit table above. Cluster 4 stands out with the lowest trend and the highest volatility. Cluster 3 stands out on volume, and cluster 2 on trend.
+> <img width="875" height="604" alt="image" src="https://github.com/user-attachments/assets/cda87c3c-9a24-4cc3-9eb7-6c9d120b279c" />
+
+> Each cluster's average feature values are shown on a common scale. Each feature is standardized across the five cluster means, so values show relative position between clusters, not original units, and they are not comparable with the table above. Cluster 4 stands out with the lowest trend and the highest volatility, cluster 3 stands out on volume, and cluster 2 on trend.
 
 ### 4.4 Episode analysis
 
