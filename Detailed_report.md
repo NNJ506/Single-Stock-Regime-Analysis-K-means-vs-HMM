@@ -312,6 +312,8 @@ The same matched baseline (top-N days by `vol_z`, N = stress size) is applied in
 K-means kept a clear edge in train and lost most of it out of sample. The HMM never had much of an edge, and its test overlap of 96% shows that its stress state is close to a volatility threshold. The trend-matched baseline tells the same story for K-means: 0.0346 / −6.4% against 0.0347 / −7.0% in test.
 
 > **[FIGURE 9: Stress vs matched baseline for K-means and HMM, train and test (bars for forward vol and worst dip)]**
+> <img width="990" height="490" alt="image" src="https://github.com/user-attachments/assets/493a380a-2e14-4219-9731-7e4e1242643c" />
+
 > This is the headline result. The K-means stress bars clear the baseline in train but sit level with it in test, and the HMM bars are level with the baseline in both periods.
 
 ### 7.4 Robustness checks
@@ -326,6 +328,11 @@ K-means kept a clear edge in train and lost most of it out of sample. The HMM ne
 Without COVID, K-means keeps a small volatility edge but no dip edge, and the HMM shows almost nothing. K-means stays more selective than the HMM (56% against 96% overlap).
 
 **Excluding the GFC (train, 2008 to 2009).** [CONFIRM: the output was cut off in the notebook export. Rerun and fill in the K-means and HMM edge numbers.]
+
+| **Model** | **Stress days** | **Vol edge** | **Dip edge** | **Overlap** |
+|-----------|---------------:|------------:|------------:|-----------:|
+| K-Means   | 516            | +27.3%      | +33.2%      | 49.2%      |
+| HMM       | 928            | +2.2%       | +2.3%       | 94.5%      |
 
 **Block bootstrap.** Because forward windows overlap and stress days cluster in time, a block bootstrap (blocks of 20 days, 2,000 resamples) was used to estimate how much the stress-minus-baseline gap in forward volatility could vary by chance.
 
