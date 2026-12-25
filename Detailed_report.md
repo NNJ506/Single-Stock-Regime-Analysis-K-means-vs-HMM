@@ -159,6 +159,9 @@ A Gaussian HMM assumes the market is in one of several hidden states that last f
 BIC falls at every number of states (53,769 at k=2 down to 39,256 at k=10), so it cannot select k by itself. The curve shows only a soft elbow around 5 to 6. **5 states** were used, to match K-means and allow a like-for-like comparison.
 
 > **[FIGURE 4: BIC vs number of states]**
+> 
+> <img width="589" height="432" alt="image" src="https://github.com/user-attachments/assets/6b319bb9-584f-464d-81b9-0995425fb8e4" />
+
 > BIC decreases continuously and has no minimum, so it does not pick k. Only a soft bend appears around 5 to 6.
 
 ### 5.2 State profiles (train)
@@ -174,6 +177,9 @@ BIC falls at every number of states (53,769 at k=2 down to 39,256 at k=10), so i
 The states form close to a pure **volatility ladder** (1, 3, 0, 2, 4 from calm to stress). Trend separates only in the stress state, and volume barely differs across states. Compared with K-means, the HMM has no equivalent of the "heavy volume" or "steady uptrend" profiles.
 
 > **[FIGURE 5: HMM state profiles (line chart of standardized feature means per state)]**
+>
+> <img width="875" height="604" alt="image" src="https://github.com/user-attachments/assets/12f13667-df4c-41e2-b1bd-442f8132493f" />
+
 > Same layout as the K-means profile chart. The state means are mostly spread along the volatility axis, with only state 4 showing a clearly falling trend. Values are standardized across states.
 
 ### 5.3 Transitions and persistence
@@ -246,15 +252,21 @@ The date check lists the longest stress episodes from each model and compares th
 Both models flag the 1998 Russia/LTCM crisis, the 2008 crisis, the 1990 selloff and the 2002 selloff. The HMM episodes are longer, while K-means catches sharper spikes. [CONFIRM: the Sep to Nov 2005 HMM episode is not an obvious market-wide event. Explain it or leave it out.]
 
 > **[FIGURE 6: Price chart (log scale) with K-means stress and HMM stress highlighted in two panels, train and test, with the train/test boundary marked]**
+>
+> <img width="1389" height="790" alt="image" src="https://github.com/user-attachments/assets/92a51af1-0d49-479d-bf2d-38a6a2af2ea1" />
+
 > This is the clearest picture of the difference between the models. K-means stress appears as many thin flickering bands, while HMM stress appears as fewer, wider blocks.
 
 ## 7. Out-of-Sample Test (2020 to 2026)
 
 ### 7.1 Design
 
-The out-of-sample test applies the **frozen** scaler, K-means and HMM, fitted on 1990 to 2019, to unseen data from 2020 to 2026 (1,737 rows). Nothing is refitted. Rolling features were calculated on the full history first, so the first test rows keep their 100-day baseline. This is not leakage, because the features look backward only. The test period includes COVID, 2022, the 2025 selloff and Feb to Mar 2026. With no target variable, the test checks two things: whether the regimes keep their meaning on new data, and whether the edges seen in train still hold.
+The out-of-sample test applies the **frozen** scaler, K-means and HMM, fitted on 1990 to 2019, to unseen data from 2020 to 2026 (1,737 rows). Nothing is refitted. Rolling features were calculated on the full history first, so the first test rows keep their 100-day baseline. This is not leakage, because the features look backward only. The test period includes COVID, 2022, the 2025 selloff and Feb to December 2026. With no target variable, the test checks two things: whether the regimes keep their meaning on new data, and whether the edges seen in train still hold.
 
 > **[FIGURE 7: `Volatility_20_%` over the test period (2020 to 2026)]**
+>
+> <img width="1151" height="624" alt="image" src="https://github.com/user-attachments/assets/4dc6ad48-d7b7-4696-8139-e2c2c6f91971" />
+
 > Shows the stress periods the models face: the large COVID spike in early 2020 and the smaller spike in 2025. [FIX before use: the y-axis is labelled "Trend Value" in the notebook and should read "Volatility (%)".]
 
 ### 7.2 Forward analysis (test)
@@ -282,6 +294,8 @@ The out-of-sample test applies the **frozen** scaler, K-means and HMM, fitted on
 The stress cluster and stress state both keep their meaning, with the highest forward volatility and the deepest downside. The HMM's persistence also holds: its stress state has 11 episodes with a mean run of 19 days and a median of 16, in line with train.
 
 > **[FIGURE 8: Forward 10-day vol and worst dip by cluster/state, train vs test (four bar charts)]**
+> <img width="1189" height="690" alt="image" src="https://github.com/user-attachments/assets/44aa59cc-f528-47a3-9662-ab6e9725d0d5" />
+
 > Compares the forward metrics of each cluster and state between train and test. The stress cluster and state stay at the top in both periods, so their core meaning is retained by the frozen models.
 
 ### 7.3 Matched baseline: train vs test
