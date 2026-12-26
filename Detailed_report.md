@@ -42,7 +42,6 @@ Every feature looks backward only, so no future information leaks into a day's f
 
 This is the most important design choice in the project. Raw `Volatility_20_%` is strongly right-skewed: most days sit between 1 and 4, with a thin tail out to 13. After standardization, the few crash days sit far from everything else, so K-means gives them their own cluster. The z-score is flatter and roughly centred, so K-means splits the bulk of days more evenly. The two features correlate at only **0.34**, so they carry different information: "how volatile is it" versus "how unusual is it for now."
 
-> **[FIGURE 1: Distributions of `Volatility_20_%` and `volatlity_z_Score`, side by side]**
 > <img width="571" height="433" alt="image" src="https://github.com/user-attachments/assets/cb0803d2-0699-4bf6-9d35-5788ee4aac42" />
 > <img width="571" height="433" alt="image" src="https://github.com/user-attachments/assets/9ee83461-c152-4057-af91-595df6bcc943" />
 
@@ -73,7 +72,6 @@ k=2 mainly separates calm, rising days from volatile, falling ones (31% of days)
 
 **k=5 is a judgment call**, made mainly for interpretability (enough clusters to separate calm, uptrend, volume-driven and stress conditions), with silhouette and inertia as loose support.
 
-> **[FIGURE 2: Silhouette vs k and inertia vs k, side by side]**
 > <img width="576" height="455" alt="image" src="https://github.com/user-attachments/assets/27fec9d3-241c-4dc2-b0eb-6f5f77af4e84" />
 
 > <img width="589" height="455" alt="image" src="https://github.com/user-attachments/assets/1c570337-8b20-4e93-a6b0-e0220ffb6f45" />
@@ -94,7 +92,6 @@ A groupby on the three features shows what each cluster represents.
 
 Cluster labels are arbitrary numbers assigned at each fit, so clusters are identified by profile and never by number. Cluster 4 is the stress cluster because it combines the highest volatility z-score with a clearly falling trend.
 
-> **[FIGURE 3: K-means cluster profiles (line chart of standardized feature means per cluster)]**
 > <img width="875" height="604" alt="image" src="https://github.com/user-attachments/assets/cda87c3c-9a24-4cc3-9eb7-6c9d120b279c" />
 
 > Each cluster's average feature values are shown on a common scale. Each feature is standardized across the five cluster means, so values show relative position between clusters, not original units, and they are not comparable with the table above. Cluster 4 stands out with the lowest trend and the highest volatility, cluster 3 stands out on volume, and cluster 2 on trend.
@@ -158,8 +155,6 @@ A Gaussian HMM assumes the market is in one of several hidden states that last f
 
 BIC falls at every number of states (53,769 at k=2 down to 39,256 at k=10), so it cannot select k by itself. The curve shows only a soft elbow around 5 to 6. **5 states** were used, to match K-means and allow a like-for-like comparison.
 
-> **[FIGURE 4: BIC vs number of states]**
-> 
 > <img width="589" height="432" alt="image" src="https://github.com/user-attachments/assets/6b319bb9-584f-464d-81b9-0995425fb8e4" />
 
 > BIC decreases continuously and has no minimum, so it does not pick k. Only a soft bend appears around 5 to 6.
@@ -176,8 +171,6 @@ BIC falls at every number of states (53,769 at k=2 down to 39,256 at k=10), so i
 
 The states form close to a pure volatility ladder (1, 2, 3, 0, 4 from calm to stress). Trend separates only in the stress state, and volume barely differs across states. Compared with K-means, the HMM has no equivalent of the "heavy volume" or "steady uptrend" profiles.
 
-> **[FIGURE 5: HMM state profiles (line chart of standardized feature means per state)]**
->
 > <img width="875" height="604" alt="image" src="https://github.com/user-attachments/assets/12f13667-df4c-41e2-b1bd-442f8132493f" />
 
 > Same layout as the K-means profile chart. The state means are mostly spread along the volatility axis, with only state 4 showing a clearly falling trend. Values are standardized across states.
@@ -252,8 +245,7 @@ The date check lists the longest stress episodes from each model and compares th
 
 Both models flag the 1998 Russia/LTCM crisis, the 2008 crisis, the 1990 selloff and the 2002 selloff. The HMM episodes are longer, while K-means catches sharper spikes. [CONFIRM: the Sep to Nov 2005 HMM episode is not an obvious market-wide event. Explain it or leave it out.]
 
-> **[FIGURE 6: Price chart (log scale) with K-means stress and HMM stress highlighted in two panels, train and test, with the train/test boundary marked]**
->
+
 > <img width="1389" height="790" alt="image" src="https://github.com/user-attachments/assets/92a51af1-0d49-479d-bf2d-38a6a2af2ea1" />
 
 > This is the clearest picture of the difference between the models. K-means stress appears as many thin flickering bands, while HMM stress appears as fewer, wider blocks.
@@ -264,37 +256,34 @@ Both models flag the 1998 Russia/LTCM crisis, the 2008 crisis, the 1990 selloff 
 
 The out-of-sample test applies the **frozen** scaler, K-means and HMM, fitted on 1990 to 2019, to unseen data from 2020 to 2026 (1,737 rows). Nothing is refitted. Rolling features were calculated on the full history first, so the first test rows keep their 100-day baseline. This is not leakage, because the features look backward only. The test period includes COVID, 2022, the 2025 selloff and Feb to December 2026. With no target variable, the test checks two things: whether the regimes keep their meaning on new data, and whether the edges seen in train still hold.The test period includes COVID, 2022, the 2025 selloff and 2026 data through November 30.
 
-> **[FIGURE 7: `Volatility_20_%` over the test period (2020 to 2026)]**
->
 > <img width="1151" height="624" alt="image" src="https://github.com/user-attachments/assets/4dc6ad48-d7b7-4696-8139-e2c2c6f91971" />
 
 > Shows the stress periods the models face: the large COVID spike in early 2020 and the smaller spike in 2025. [FIX before use: the y-axis is labelled "Trend Value" in the notebook and should read "Volatility (%)".]
 
 ### 7.2 Forward analysis (test)
 
-**K-means**
+**K-Means**
 
-| State | Days | Fwd vol | Fwd downside |
-|---|---|---|---|
-| 0 | 342 | 0.0178 | −3.5% |
-| 1 | 240 | 0.0164 | −3.7% |
-| 2 | 550 | 0.0166 | −2.5% |
-| 3 | 396 | 0.0191 | −3.3% |
-| 4 | 209 | 0.0293 | −5.8% |
+| Cluster | Days | Fwd vol | Fwd downside |
+|---------|-----:|--------:|-------------:|
+| 0       | 565  | 0.0165  | −3.1%        |
+| 1       | 335  | 0.0181  | −3.5%        |
+| 2       | 314  | 0.0169  | −3.5%        |
+| 3       | 362  | 0.0184  | −2.6%        |
+| 4       | 151  | 0.0346  | −6.4%        |
 
 **HMM**
 
 | State | Days | Fwd vol | Fwd downside |
-|---|---|---|---|
-| 0 | 396 | 0.0191 | −3.3% |
-| 1 | 243 | 0.0164 | −3.8% |
-| 2 | 342 | 0.0178 | −3.5% |
-| 3 | 547 | 0.0166 | −2.5% |
-| 4 | 209 | **0.0293** | **−5.8%** |
+|-------|-----:|--------:|-------------:|
+| 0     | 342  | 0.0178  | −3.5%        |
+| 1     | 240  | 0.0164  | −3.7%        |
+| 2     | 550  | 0.0166  | −2.5%        |
+| 3     | 396  | 0.0191  | −3.3%        |
+| 4     | 209  | 0.0293  | −5.8%        |
 
 The stress cluster and stress state both keep their meaning, with the highest forward volatility and the deepest downside. The HMM's persistence also holds: its stress state has 11 episodes with a mean run of 19 days and a median of 16, in line with train.
 
-> **[FIGURE 8: Forward 10-day vol and worst dip by cluster/state, train vs test (four bar charts)]**
 > <img width="1189" height="690" alt="image" src="https://github.com/user-attachments/assets/44aa59cc-f528-47a3-9662-ab6e9725d0d5" />
 
 > Compares the forward metrics of each cluster and state between train and test. The stress cluster and state stay at the top in both periods, so their core meaning is retained by the frozen models.
@@ -312,7 +301,6 @@ The same matched baseline (top-N days by `vol_z`, N = stress size) is applied in
 
 K-means kept a clear edge in train and lost most of it out of sample. The HMM never had much of an edge, and its test overlap of 96% shows that its stress state is close to a volatility threshold. The trend-matched baseline tells the same story for K-means: 0.0346 / −6.4% against 0.0347 / −7.0% in test.
 
-> **[FIGURE 9: Stress vs matched baseline for K-means and HMM, train and test (bars for forward vol and worst dip)]**
 > <img width="990" height="490" alt="image" src="https://github.com/user-attachments/assets/493a380a-2e14-4219-9731-7e4e1242643c" />
 
 > This is the headline result. The K-means stress bars clear the baseline in train but sit level with it in test, and the HMM bars are level with the baseline in both periods.
@@ -346,8 +334,6 @@ Without the GFC, K-means retains a stronger volatility and dip edge, while HMM s
 | HMM | +0.0001 | [−0.0002, +0.0004] |
 
 The K-means interval includes zero, so its test edge cannot be distinguished from chance. The HMM gap is tiny and tightly estimated, which indicates essentially no edge over the baseline.
-
-> **[FIGURE 10: Bootstrap gap with 95% intervals for K-means and HMM, with a reference line at zero (to be created)]**
 
 > <img width="690" height="440" alt="image" src="https://github.com/user-attachments/assets/6ba33c2e-836e-44b4-86c4-6da87714c69f" />
 
@@ -400,34 +386,13 @@ Both models flag the major events. The HMM holds each as a longer block, and K-m
 
 ### A.2 Feature time series
 
-> **[FIGURE A1: `trend_20` over time (train)]**
 > <img width="1167" height="624" alt="image" src="https://github.com/user-attachments/assets/656a20bd-30ad-415e-a27b-064a464634d4" />
 
 > The 20-day log return. Large negative swings mark the 1998, 2001 to 2002 and 2008 selloffs, with the largest positive swing in the 2009 rebound.
 
-> **[FIGURE A2: `Relative_Volume` over time (train)]**
 ><img width="1154" height="624" alt="image" src="https://github.com/user-attachments/assets/8fec4841-b786-4673-80fc-1c3860e0c1dd" />
 
 >Relative volume is noisy, swinging around its recent average with frequent short spikes and no clear long-term trend.
 
 > Daily volume relative to its 20-day average, shown on a log scale.
 
-## Figure map
-
-| Figure | Content | Section |
-|---|---|---|
-| 1 | Raw vs z-score volatility distributions (side by side) | 3.3 |
-| 2 | Silhouette and inertia (side by side) | 4.2 |
-| 3 | K-means cluster profiles | 4.3 |
-| 4 | BIC vs k | 5.1 |
-| 5 | HMM state profiles | 5.2 |
-| 6 | K-means vs HMM stress on price | 6.3 |
-| 7 | Test-period volatility | 7.1 |
-| 8 | Train vs test forward metrics | 7.2 |
-| 9 | Stress vs matched baseline | 7.3 |
-| 10 | Bootstrap gap with intervals (**to create**) | 7.4 |
-| A1, A2 | `trend_20` and `Relative_Volume` lines | Appendix |
-
-**Fixes before the figures go in:** retitle the HMM profile chart (it currently says "K-Means state Profiles"), relabel the test-volatility y-axis, add a "standardized" caption to both profile charts, and move the legend off the data on the cluster profile chart.
-
-**Open [CONFIRM] items:** the ex-GFC output, the raw-built model's 19% and 76% on the final split, the Sep to Nov 2005 HMM episode, and the volume bucket output.
