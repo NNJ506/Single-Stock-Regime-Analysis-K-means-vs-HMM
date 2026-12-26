@@ -39,7 +39,7 @@ Raw volatility and its z-score have a correlation of only 0.34. Swapping one for
 > <img width="1389" height="790" alt="image" src="https://github.com/user-attachments/assets/92a51af1-0d49-479d-bf2d-38a6a2af2ea1" />
 
 ### Stress vs Volatility Baseline
-![Stress vs matched baseline](PASTE_FIGURE_9_LINK)
+> <img width="990" height="490" alt="image" src="https://github.com/user-attachments/assets/493a380a-2e14-4219-9731-7e4e1242643c" />
 
 ## 📄 Want the Full Story?
 The **[Detailed Project Report](Detailed%20Project%20Report.md)** covers what each regime looks like, where the two models disagree, which market events they flagged, and how results change without COVID or the 2008 crisis.
