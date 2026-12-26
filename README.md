@@ -36,7 +36,7 @@ Raw volatility and its z-score have a correlation of only 0.34. Swapping one for
 ## 📈 Visuals
 
 ### Where Each Model Sees Stress
-![Stress periods on price](PASTE_FIGURE_6_LINK)
+> <img width="1389" height="790" alt="image" src="https://github.com/user-attachments/assets/92a51af1-0d49-479d-bf2d-38a6a2af2ea1" />
 
 ### Stress vs Volatility Baseline
 ![Stress vs matched baseline](PASTE_FIGURE_9_LINK)
