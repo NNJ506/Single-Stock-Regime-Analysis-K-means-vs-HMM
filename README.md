@@ -21,13 +21,17 @@ Daily American Express data is described by three features: 20-day trend, volati
 
 ## 🧠 Core Findings
 
-**1. Volatility does most of the work.** Both stress labels are largely high-volatility detectors.
+### 1. Volatility does most of the work
+Both models' stress labels are largely high-volatility detectors. Trend and volume added little. Since volatility tends to persist, part of this result is expected.
 
-**2. An edge in training is not an edge on new data.** The K-means test result could not be distinguished from chance.
+### 2. An edge in training is not an edge on new data
+K-means beat the volatility baseline by 36.8% in training, but only 4.7% on unseen data. Its deeper-dip edge disappeared completely. With just 151 test stress days, the remaining gap could easily be chance.
 
-**3. Steadier is not the same as more informative.** The HMM holds longer regimes, but its stress days overlap 93–96% with a volatility ranking.
+### 3. Steadier is not the same as more informative
+The HMM's median regime lasted 7 to 19 days, against 1 to 2 for K-means. But 93–96% of its stress days matched a simple volatility ranking. It gave more stable labels with little extra information.
 
-**4. Feature choice matters.** Swapping raw volatility for its z-score changed the clusters substantially.
+### 4. Feature choice mattered more than cluster count
+Raw volatility and its z-score have a correlation of only 0.34. Swapping one for the other changed the clusters substantially, even with the same number of clusters. One measures how volatile the stock is, the other how unusual that is compared with recent months.
 
 ## 📈 Visuals
 
