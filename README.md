@@ -57,6 +57,6 @@ Python • Pandas • NumPy • yfinance • scikit-learn • hmmlearn • Matpl
 
 | File | Description |
 |---|---|
-| [`Market_Regime_Detection.ipynb`](Market_Regime_Detection.ipynb) | Code and analysis |
+| [`Amex.ipynb`](Market_Regime_Detection.ipynb) | Code and analysis |
 | [`Detailed Project Report.md`](Detailed%20Project%20Report.md) | Methodology, results and limitations |
 | `README.md` | Project rundown |
