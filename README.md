@@ -8,7 +8,11 @@ K-means found stress days that a volatility ranking missed, with a strong edge i
 Markets move through calm, trending and stressed periods. Can unsupervised models detect these from price and volume alone, and do their labels say anything extra about future risk?
 
 ## 🔍 Overview
-Daily American Express data is described by three features: 20-day trend, volatility z-score and relative volume. K-means (5 clusters) and a Gaussian HMM (5 states) are fitted on 1990–2019, then applied unchanged to 2020 through November 2026.
+This project uses daily American Express (AXP) price and volume data from 1990 to November 2026. Each day is described by three backward-looking features: 20-day trend, volatility z-score and relative volume.
+
+K-means (5 clusters) groups each day independently, while the Gaussian HMM (5 states) also accounts for how regimes persist and switch. Both are fitted on 1990–2019, then applied unchanged to 2020–2026.
+
+Since there are no "true" regime labels, each model is judged by what happens in the next 10 days: how volatile the stock is and how far it falls. The stress groups are also compared with a simple volatility ranking and checked against known market events.
 
 ## 📊 Key Results
 
