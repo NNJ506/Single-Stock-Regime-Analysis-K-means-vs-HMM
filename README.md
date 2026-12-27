@@ -1,11 +1,11 @@
-# Can Machine Learning Spot Market Stress Better Than Volatility Alone?
+# Market Regime Detection on AXP: K-means vs Gaussian HMM
 ### K-means vs Gaussian HMM Regime Detection on AXP (1990–2026)
 
 ## 📝 TL;DR
-K-means found stress days that a volatility ranking missed, with a strong edge in training data. On unseen data, most of that edge disappeared. The HMM was steadier but added little beyond volatility.
+Machine learning can flag market stress, but beating a simple volatility ranking on new data is much harder. This project tests whether K-means and a Hidden Markov Model can tell us more about future risk than volatility alone. K-means showed a strong edge in training that mostly disappeared on unseen data, while the HMM was steadier but added little.
 
 ## ❓ Problem Statement
-Markets move through calm, trending and stressed periods. Can unsupervised models detect these from price and volume alone, and do their labels say anything extra about future risk?
+Markets move through calm, trending and stressed periods, and each carries a different level of risk. Unsupervised models promise to detect these from price and volume alone, without being told what a crisis looks like. But matching known crashes is not enough, since high volatility already points to many of them. The real question is whether the model's labels say anything extra about the next 10 days, and whether that holds on data it has never seen.
 
 ## 🔍 Overview
 This project uses daily American Express (AXP) price and volume data from 1990 to November 2026. Each day is described by three backward-looking features: 20-day trend, volatility z-score and relative volume.
@@ -16,13 +16,12 @@ Since there are no "true" regime labels, each model is judged by what happens in
 
 ## 📊 Key Results
 
-| Model | Train vol edge | Test vol edge | Median stress episode (train) |
-|---|---|---|---|
-| K-means | **+36.8%** | **+4.7%** | 2 days |
-| HMM | +8.0% | +0.6% | 19 days |
+| Model | Train vol edge | Test vol edge | Median stress episode (train) | Overlap with ranking (train / test) |
+|---|---|---|---|---|
+| K-means | **+36.8%** | **+4.7%** | 2 days | 48% / 62% |
+| HMM | +8.0% | +0.6% | 19 days | 93% / 96% |
 
-*Edge = forward 10-day volatility after stress days, compared with the same number of highest volatility z-score days.*
-
+*Edge = forward 10-day volatility after stress days, compared with the same number of highest volatility z-score days. Overlap = share of those days that the model also labels as stress.*
 ## 🧠 Core Findings
 
 ### 1. Volatility does most of the work
