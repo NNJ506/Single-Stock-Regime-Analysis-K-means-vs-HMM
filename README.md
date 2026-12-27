@@ -60,4 +60,4 @@ Python • Pandas • NumPy • yfinance • scikit-learn • hmmlearn • Matpl
 | `README.md` | Project rundown |
 | [`Detailed Project Report.md`](Detailed_report.md) | Methodology, results and limitations |
 | [`Amex(2).ipynb`](Amex(2).ipynb) | Code,analysis and side notes|
-| [`Amex(code only).py`](Amex(code only).py) | Script version of the code |
+| [`Amex(code only).py`](Amex_script.py) | Script version of the code |
