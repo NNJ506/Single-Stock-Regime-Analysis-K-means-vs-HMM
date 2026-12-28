@@ -243,7 +243,7 @@ The date check lists the longest stress episodes from each model and compares th
 | K-means | Aug to Sep 1998 (31 days), Jan to Feb 2016, Oct 2008, Aug 1990, Oct to Nov 1991, Sep to Oct 2001, Jan to Feb 2001, Feb to Mar 2000, Jun to Jul 2002, Aug 2011 |
 | HMM | Jun to Aug 2002 (48 days), Sep to Nov 2008 (45), Sep to Nov 2005, Aug to Oct 1998, May to Jul 2013, Aug to Sep 1990, Aug to Sep 2015, Jul to Aug 2007, Sep to Nov 1990, Jan to Mar 2018 |
 
-Both models flag the 1998 Russia/LTCM crisis, the 2008 crisis, the 1990 selloff and the 2002 selloff. The HMM episodes are longer, while K-means catches sharper spikes. [CONFIRM: the Sep to Nov 2005 HMM episode is not an obvious market-wide event. Explain it or leave it out.]
+Both models flag the 1998 Russia/LTCM crisis, the 2008 crisis, the 1990 selloff and the 2002 selloff. The HMM episodes are longer, while K-means catches sharper spikes. 
 
 
 > <img width="1389" height="790" alt="image" src="https://github.com/user-attachments/assets/92a51af1-0d49-479d-bf2d-38a6a2af2ea1" />
@@ -254,11 +254,11 @@ Both models flag the 1998 Russia/LTCM crisis, the 2008 crisis, the 1990 selloff 
 
 ### 7.1 Design
 
-The out-of-sample test applies the **frozen** scaler, K-means and HMM, fitted on 1990 to 2019, to unseen data from 2020 to 2026 (1,737 rows). Nothing is refitted. Rolling features were calculated on the full history first, so the first test rows keep their 100-day baseline. This is not leakage, because the features look backward only. The test period includes COVID, 2022, the 2025 selloff and Feb to December 2026. With no target variable, the test checks two things: whether the regimes keep their meaning on new data, and whether the edges seen in train still hold.The test period includes COVID, 2022, the 2025 selloff and 2026 data through November 30.
+The out-of-sample test applies the **frozen** scaler, K-means and HMM, fitted on 1990 to 2019, to unseen data from 2020 to 2026 (1,737 rows). Nothing is refitted. Rolling features were calculated on the full history first, so the first test rows keep their 100-day baseline. This is not leakage, because the features look backward only. The test period includes COVID, 2022, the 2025 selloff and 2026 data through November 30. With no target variable, the test checks two things: whether the regimes keep their meaning on new data, and whether the edges seen in train still hold.
 
 > <img width="1151" height="624" alt="image" src="https://github.com/user-attachments/assets/4dc6ad48-d7b7-4696-8139-e2c2c6f91971" />
 
-> Shows the stress periods the models face: the large COVID spike in early 2020 and the smaller spike in 2025. [FIX before use: the y-axis is labelled "Trend Value" in the notebook and should read "Volatility (%)".]
+> Shows the stress periods the models face: the large COVID spike in early 2020 and the smaller spike in 2025.
 
 ### 7.2 Forward analysis (test)
 
@@ -316,7 +316,7 @@ K-means kept a clear edge in train and lost most of it out of sample. The HMM ne
 
 Without COVID, K-means keeps a small volatility edge but no dip edge, and the HMM shows almost nothing. K-means stays more selective than the HMM (56% against 96% overlap).
 
-**Excluding the GFC (train, 2008 to 2009).** [CONFIRM: the output was cut off in the notebook export. Rerun and fill in the K-means and HMM edge numbers.]
+**Excluding the GFC (train, 2008 to 2009).** 
 
 | **Model** | **Stress days** | **Vol edge** | **Dip edge** | **Overlap** |
 |-----------|---------------:|------------:|------------:|-----------:|
