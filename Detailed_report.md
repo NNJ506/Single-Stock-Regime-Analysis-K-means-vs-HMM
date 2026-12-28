@@ -382,8 +382,6 @@ Both models flag the major events. The HMM holds each as a longer block, and K-m
 
 **Forward dip by raw-volatility quintile and cluster.** This table buckets `Volatility_20_%` (not the z-score the models use). Within the highest bucket, cluster 4 has the deepest dip (−6.8%), but cluster 1 is close (−6.4%), so the trend effect is smaller than it first appears. In the lower buckets, cluster 4 has few days and is not distinct.
 
-[CONFIRM: the volume bucket (`Z_bucket`, built on `Relative_Volume`) was truncated in the notebook export. Rerun it, rename it, or drop it.]
-
 ### A.2 Feature time series
 
 > <img width="1167" height="624" alt="image" src="https://github.com/user-attachments/assets/656a20bd-30ad-415e-a27b-064a464634d4" />
