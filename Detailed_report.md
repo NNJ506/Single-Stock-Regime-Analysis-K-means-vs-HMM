@@ -390,6 +390,6 @@ Both models flag the major events. The HMM holds each as a longer block, and K-m
 
 ><img width="1154" height="624" alt="image" src="https://github.com/user-attachments/assets/8fec4841-b786-4673-80fc-1c3860e0c1dd" />
 
->Daily volume relative to its 20-day average, shown on a log scale. Relative volume is noisy, swinging around its recent average with frequent short spikes and no clear long-term trend.
+>Daily volume relative to its 20-day average. Relative volume is noisy, swinging around its recent average with frequent short spikes and no clear long-term trend.
 
 
