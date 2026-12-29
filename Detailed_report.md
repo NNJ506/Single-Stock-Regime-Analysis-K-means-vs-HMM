@@ -161,13 +161,13 @@ BIC falls at every number of states (53,769 at k=2 down to 39,256 at k=10), so i
 
 ### 5.2 State profiles (train)
 
-| State | trend_20 | vol z-score | Rel. volume | Days | Reading |
-|---|---|---|---|---|---|
-| 0 | 0.013 | 0.90 | −0.08 | 1,450 | Elevated |
-| 1 | 0.021 | −1.55 | −0.07 | 1,669 | Calmest |
-| 2 | 0.022 | −0.77 | −0.06 | 1,795 | Calm |
-| 3 | 0.023 | −0.01 | −0.06 | 1,488 | Middle |
-| 4 | −0.062 | 2.33 | −0.04 | 1,029 | Stress |
+| State | trend_20 | vol z-score | Rel. volume | Days  | Reading  |
+| ----- | -------- | ----------- | ----------- | ----- | -------- |
+| 0     | 0.023    | −0.01       | −0.06       | 1,483 | Middle   |
+| 1     | 0.021    | −1.55       | −0.06       | 1,674 | Calmest  |
+| 2     | 0.013    | 0.90        | −0.08       | 1,449 | Elevated |
+| 3     | 0.023    | −0.76       | −0.06       | 1,796 | Calm     |
+| 4     | −0.062   | 2.33        | −0.04       | 1,029 | Stress   |
 
 The states form close to a pure volatility ladder (1, 2, 3, 0, 4 from calm to stress). Trend separates only in the stress state, and volume barely differs across states. Compared with K-means, the HMM has no equivalent of the "heavy volume" or "steady uptrend" profiles.
 
@@ -177,30 +177,30 @@ The states form close to a pure volatility ladder (1, 2, 3, 0, 4 from calm to st
 
 ### 5.3 Transitions and persistence
 
-The diagonal of the transition matrix is 0.910, 0.951, 0.902, 0.885 and 0.942 for states 0 to 4, so every state is sticky. These correspond to expected stays of about 11, 20, 10, 9 and 17 days. Moves happen almost entirely between neighbours on the ladder. Stress (state 4) is entered mainly from state 0 (0.036, with a negligible 0.006 from state 3) and exits only back to state 0 (0.058).
+The diagonal of the transition matrix is 0.885, 0.951, 0.910, 0.902 and 0.942 for states 0 to 4, so every state is sticky. These correspond to expected stays of about 9, 20, 11, 10 and 17 days. Moves happen almost entirely between neighbours on the ladder. Stress (state 4) is entered mainly from state 2 (0.036, with a negligible 0.006 from state 0) and exits only back to state 2 (0.058).
 
 ### 5.4 Episode analysis
 
 
 | State | Episodes | Avg days | Median | Max |
-|---|---|---|---|---|
-| 0 | 124 | 11.7 | 8 | 40 |
-| 1 | 75 | 22.3 | 19 | 67 |
-| 2 | 164 | 10.9 | 7 | 58 |
-| 3 | 163 | 9.1 | 7 | 38 |
-| 4 | 57 | 18.1 | 19 | 48 |
+| ----- | -------- | -------- | ------ | --- |
+| 0     | 163      | 9.1      | 7      | 38  |
+| 1     | 75       | 22.3     | 19     | 67  |
+| 2     | 124      | 11.7     | 8      | 40  |
+| 3     | 164      | 11.0     | 7      | 58  |
+| 4     | 57       | 18.1     | 19     | 48  |
 
 Median runs are 7 to 19 days, compared with 1 to 2 for K-means, so the HMM is far steadier. Part of this comes from how the model is built. Its transition probabilities discourage switching, so the persistence is partly a design property and not proof of more accurate regimes.
 
 ### 5.5 Forward-looking analysis
 
-| State | Days | Fwd vol | Fwd downside |
-|---|---|---|---|
-| 0 | 1,450 | 0.0190 | −3.2% |
-| 1 | 1,669 | 0.0143 | −2.3% |
-| 2 | 1,795 | 0.0161 | −2.8% |
-| 3 | 1,488 | 0.0199 | −3.4% |
-| 4 | 1,029 | 0.0240 | −4.6% |
+| State | Days  | Fwd vol | Fwd downside |
+| ----- | ----- | ------- | ------------ |
+| 0     | 1,483 | 0.0199  | −3.4%        |
+| 1     | 1,674 | 0.0143  | −2.3%        |
+| 2     | 1,449 | 0.0190  | −3.2%        |
+| 3     | 1,796 | 0.0161  | −2.8%        |
+| 4     | 1,029 | 0.0240  | −4.6%        |
 
 The stress state has the highest forward volatility and deepest downside, and the calmest state has the lowest. The ordering is as expected, but the gap between stress and calm (about 1.7 times) is smaller than for K-means.
 
@@ -219,14 +219,14 @@ Where K-means picked a different set of days, the HMM mostly rebuilt a smoothed 
 
 A cross-tab counts how many days fall into each combination of K-means cluster and HMM state. It shows where the two models agree, even though their labels differ.
 
-| State \ Cluster | 0 | 1 | 2 | 3 | 4 | Total |
-|---|---|---|---|---|---|---|
-| 0 | 0 | 840 | 273 | 232 | 105 | 1,450 |
-| 1 | 1,182 | 0 | 33 | 454 | 0 | 1,669 |
-| 2 | 1,011 | 0 | 214 | 569 | 1 | 1,795 |
-| 3 | 443 | 141 | 414 | 412 | 78 | 1,488 |
-| 4 | 0 | 544 | 32 | 19 | 434 | 1,029 |
-| Total | 2,636 | 1,525 | 966 | 1,686 | 618 | 7,431 |
+| State \ Cluster | 0     | 1     | 2   | 3     | 4   | Total |
+| --------------- | ----- | ----- | --- | ----- | --- | ----- |
+| 0               | 438   | 142   | 413 | 412   | 78  | 1,483 |
+| 1               | 1,184 | 0     | 33  | 457   | 0   | 1,674 |
+| 2               | 0     | 839   | 273 | 232   | 105 | 1,449 |
+| 3               | 1,014 | 0     | 215 | 566   | 1   | 1,796 |
+| 4               | 0     | 544   | 32  | 19    | 434 | 1,029 |
+| **Total**       | **2,636** | **1,525** | **966** | **1,686** | **618** | **7,431** |
 
 Cluster 4 and state 4 describe the same idea (stress) but agree on only **434 days**. The union of the two is 1,213 days (618 + 1,029 − 434), so the agreement is about 36%. The largest share of HMM stress that K-means does not call stress sits in cluster 1 (544 days), the "elevated volatility, no direction" cluster. In other words, the HMM stress state includes both the falling-trend and the flat-trend halves of the high-volatility zone, while K-means separates them.
 
@@ -275,11 +275,11 @@ The out-of-sample test applies the **frozen** scaler, K-means and HMM, fitted on
 **HMM**
 
 | State | Days | Fwd vol | Fwd downside |
-|-------|-----:|--------:|-------------:|
-| 0     | 342  | 0.0178  | −3.5%        |
-| 1     | 240  | 0.0164  | −3.7%        |
-| 2     | 550  | 0.0166  | −2.5%        |
-| 3     | 396  | 0.0191  | −3.3%        |
+| ----- | ---- | ------- | ------------ |
+| 0     | 396  | 0.0191  | −3.3%        |
+| 1     | 243  | 0.0164  | −3.8%        |
+| 2     | 342  | 0.0178  | −3.5%        |
+| 3     | 547  | 0.0166  | −2.5%        |
 | 4     | 209  | 0.0293  | −5.8%        |
 
 The stress cluster and stress state both keep their meaning, with the highest forward volatility and the deepest downside. The HMM's persistence also holds: its stress state has 11 episodes with a mean run of 19 days and a median of 16, in line with train.
