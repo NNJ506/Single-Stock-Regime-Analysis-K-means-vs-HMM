@@ -169,7 +169,7 @@ BIC falls at every number of states (53,769 at k=2 down to 39,256 at k=10), so i
 | 3     | 0.023    | −0.76       | −0.06       | 1,796 | Calm     |
 | 4     | −0.062   | 2.33        | −0.04       | 1,029 | Stress   |
 
-The states form close to a pure volatility ladder (1, 2, 3, 0, 4 from calm to stress). Trend separates only in the stress state, and volume barely differs across states. Compared with K-means, the HMM has no equivalent of the "heavy volume" or "steady uptrend" profiles.
+The states form close to a pure volatility ladder (1, 3, 0, 2, 4 from calm to stress). Trend separates only in the stress state, and volume barely differs across states. Compared with K-means, the HMM has no equivalent of the "heavy volume" or "steady uptrend" profiles.
 
 > <img width="875" height="604" alt="image" src="https://github.com/user-attachments/assets/12f13667-df4c-41e2-b1bd-442f8132493f" />
 
@@ -202,7 +202,7 @@ Median runs are 7 to 19 days, compared with 1 to 2 for K-means, so the HMM is fa
 | 3     | 1,796 | 0.0161  | −2.8%        |
 | 4     | 1,029 | 0.0240  | −4.6%        |
 
-The stress state has the highest forward volatility and deepest downside, and the calmest state has the lowest. The ordering is as expected, but the gap between stress and calm (about 1.7 times) is smaller than for K-means.
+The stress state has the highest forward volatility and deepest downside, and the calmest state has the lowest.The middle is not strictly ordered, since state 0 is slightly above state 2. The gap between stress and calm (about 1.7 times) is smaller than for K-means.
 
 ### 5.6 Stress state validation
 
