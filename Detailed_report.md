@@ -8,7 +8,7 @@ Two models are compared on daily OHLCV data for American Express (AXP): **K-mean
 
 K-means and the Gaussian HMM approach regime detection from different directions. K-means groups days by similarity in feature space and treats each day independently. The HMM assumes hidden states that persist over time and estimates them using transition probabilities, so sequence and persistence are built into the model. This makes the HMM look better suited to financial time series. Whether that holds in practice is what the comparison tests.
 
-**Underlying assumption.** Price, trend and volume history contain recurring patterns that correspond to different market conditions. Finding distinct regimes does not mean they add information beyond simpler measures or can be used as trading signals, so both are treated as open questions.
+**Underlying assumption.**: Price, trend and volume history contain recurring patterns that correspond to different market conditions. Finding distinct regimes does not mean they add information beyond simpler measures or can be used as trading signals, so both are treated as open questions.
 
 ## 2. Overview
 
